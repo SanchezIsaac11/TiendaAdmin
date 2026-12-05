@@ -1,6 +1,6 @@
 async function checkSession() {
     try {
-        const res = await fetch(`${API_URL}/users/me`, { credentials: 'include' });
+        const res = await fetch(`${API_URL}/auth/me`, { credentials: 'include' });
 
         if (!res.ok) {
             window.appState.user = null;

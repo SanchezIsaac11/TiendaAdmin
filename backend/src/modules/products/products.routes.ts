@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { ProductController } from "./products.controller.ts";
-import { authMiddleware } from "../../session/auth.middleware.ts";
+import { isAuthMiddleware } from "../../middlewares/auth.ts";
 import { ProductValidator } from "./products.validators.ts"
 
 export class ProductRoutes {
@@ -10,13 +10,13 @@ export class ProductRoutes {
         const router = Router();
         const productController = new ProductController();
 
-        router.get("/", authMiddleware(), productController.getProducts);
-        router.get("/categories", authMiddleware(), productController.getCategories);
-        router.get("/:id", authMiddleware(), ProductValidator.validateProductId, productController.getProductById);
-        router.get("/category/:categoryId", authMiddleware(), ProductValidator.validateCategoryId, productController.getProductsByCategory);
-        router.post("/", authMiddleware(), ProductValidator.validateCreateProduct, productController.createProduct);
-        router.put("/:id", authMiddleware(), ProductValidator.validateUpdateProduct, productController.updateProductById);
-        router.delete("/:id", authMiddleware(), ProductValidator.validateProductId, productController.deleteProductById);
+        router.get("/", isAuthMiddleware, productController.getProducts);
+        router.get("/categories", isAuthMiddleware, productController.getCategories);
+        router.get("/:id", isAuthMiddleware, ProductValidator.validateProductId, productController.getProductById);
+        router.get("/category/:categoryId", isAuthMiddleware, ProductValidator.validateCategoryId, productController.getProductsByCategory);
+        router.post("/", isAuthMiddleware, ProductValidator.validateCreateProduct, productController.createProduct);
+        router.put("/:id", isAuthMiddleware, ProductValidator.validateUpdateProduct, productController.updateProductById);
+        router.delete("/:id", isAuthMiddleware, ProductValidator.validateProductId, productController.deleteProductById);
 
         return router;
     }

@@ -1,16 +1,5 @@
-import { body, param, validationResult } from "express-validator";
-import type { RequestHandler } from "express";
-
-const validateRequest: RequestHandler = (req, res, next) => {
-    const errors = validationResult(req);
-
-    if (!errors.isEmpty()) {
-        res.status(400).json({ message: "Invalid data", errors: errors.array() });
-        return;
-    }
-
-    next();
-};
+import { body, param } from "express-validator";
+import { validate } from "../../middlewares/validateData.ts";
 
 const allowedFields = ["name", "password", "role"];
 const allowedRoles = ["admin", "cashier"];
@@ -43,12 +32,12 @@ export class UserValidator {
 
     public static validateUserId = [
         param("id").isInt({ min: 1 }).withMessage("ID must be a positive integer"),
-        validateRequest
+        validate
     ];
 
     public static validateUserName = [
         validation("name", "param"),
-        validateRequest
+        validate
     ];
 
     public static validateCreateUser = [
@@ -72,7 +61,7 @@ export class UserValidator {
         validation("name"),
         validation("password"),
         validation("role"),
-        validateRequest
+        validate
     ];
 
     public static validateUpdateUser = [
@@ -101,6 +90,6 @@ export class UserValidator {
         validation("name", "body", true),
         validation("password", "body", true),
         validation("role", "body", true),
-        validateRequest
+        validate
     ];
 }

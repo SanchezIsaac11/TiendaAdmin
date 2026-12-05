@@ -1,16 +1,5 @@
-import { body, param, validationResult } from "express-validator";
-import type { RequestHandler } from "express";
-
-const validateRequest: RequestHandler = (req, res, next) => {
-    const errors = validationResult(req);
-
-    if (!errors.isEmpty()) {
-        res.status(400).json({ message: "Los datos enviados no son válidos", errors: errors.array() });
-        return;
-    }
-
-    next();
-};
+import { body, param } from "express-validator";
+import { validate } from "../../middlewares/validateData.ts";
 
 const allowedFields = ["folio", "total", "date", "cashier_id"];
 
@@ -43,7 +32,7 @@ const validation = (field: string, location: "body" | "param" = "body", optional
 export class SaleValidator{
     public static validateSaleId = [
             param("id").isInt({ min: 1 }).withMessage("ID must be a positive integer"),
-            validateRequest
+            validate
         ];
 
     public static validateCreateSale = [
@@ -66,7 +55,7 @@ export class SaleValidator{
         validation("total"),
         validation("date"),
         validation("cashier_id"),
-        validateRequest
+        validate
     ];
 
     public static validateUpdateSale = [
@@ -94,7 +83,7 @@ export class SaleValidator{
         validation("total", "body", true),
         validation("date", "body", true),
         validation("cashier_id", "body", true),
-        validateRequest
+        validate
     ];
 
 }

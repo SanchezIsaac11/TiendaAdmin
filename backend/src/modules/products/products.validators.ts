@@ -1,17 +1,5 @@
-import {body, param, validationResult } from "express-validator";
-
-import type { RequestHandler } from "express";
-
-const validateRequest: RequestHandler = (req, res, next) => {
-    const errors = validationResult(req);
-
-    if (!errors.isEmpty()) {
-        res.status(400).json({ message: "Los datos enviados no son válidos", errors: errors.array() });
-        return;
-    }
-
-    next();
-};
+import { body, param } from "express-validator";
+import { validate } from "../../middlewares/validateData.ts";
 
 const allowedFields = [ "name", "price", "cost", "stock", "id_category", "barcode" ];
 
@@ -49,9 +37,9 @@ const validation = (field: string, location: "body" | "param" = "body", optional
 };
 
 export class ProductValidator{
-    public static validateProductId = [ param("id").isInt({ min: 1 }).withMessage("ID must be a positive integer"), validateRequest ];
+    public static validateProductId = [ param("id").isInt({ min: 1 }).withMessage("ID must be a positive integer"), validate ];
 
-    public static validateCategoryId = [ validation("id_category", "param"), validateRequest ];
+    public static validateCategoryId = [ validation("id_category", "param"), validate ];
 
     public static validateCreateProduct = [
         body().custom((value) => {
@@ -70,7 +58,7 @@ export class ProductValidator{
         validation("id_category"),
         validation("stock"),
         validation("barcode"),
-        validateRequest
+        validate
     ];
 
     public static validateUpdateProduct = [
@@ -94,7 +82,7 @@ export class ProductValidator{
         validation("id_category", "body", true),
         validation("stock", "body", true),
         validation("barcode", "body", true),
-        validateRequest
+        validate
     ];
 
 }
