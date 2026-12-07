@@ -49,11 +49,11 @@ function bindLoginForm() {
         btnSubmit.textContent = 'Verificando...';
 
         try {
-            const res = await fetch(`${API_URL}/users/login`, {
+            const res = await fetch(`${API_URL}/auth/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',
-                body : JSON.stringify({ name, password })
+                body: JSON.stringify({ name, password })
             });
 
             const data = await res.json();
@@ -104,7 +104,7 @@ function showLoginMessage(text, type = 'info') {
 
 async function logout() {
     try {
-        await fetch(`${API_URL}/users/logout`, {
+        await fetch(`${API_URL}/auth/logout`, {
             method: 'POST',
             credentials: 'include'
         });

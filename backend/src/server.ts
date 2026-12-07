@@ -1,6 +1,6 @@
-import express, { type Router } from "express";
-import sessionConfig from "./config/session.ts";
+import express, { type Express, type Router } from "express";
 import cors from "cors";
+import sessionConfig from "./config/session.ts";
 
 interface serverOptions { port: number; routes: Router; origin: string[] }
 
@@ -11,14 +11,12 @@ export class Server {
     constructor(options: serverOptions) {
         this.port = options.port;
 
-        const allowedOrigins = process.env.ALLOWED_ORIGINS?.split(",").map(origin => origin.trim()).filter(Boolean) ?? [];
-
         this.server.use(cors({
             origin: (origin, callback) => {
-                if (!origin || allowedOrigins.includes(origin) ) {
+                if (!origin || options.origin.includes(origin)) {
                     callback(null, true);
                 } else {
-                    callback(new Error("Not allowed by CORS"));
+                    callback(new Error("Origen no permitido por CORS"));
                 }
             },
             credentials: true
@@ -29,7 +27,11 @@ export class Server {
         this.server.use('/api', options.routes);
     }
 
+    public get app(): Express {
+        return this.server;
+    }
+
     start() {
-        this.server.listen(this.port, () => { console.log(`Server running on port: ${this.port}`); });
+        this.server.listen(this.port, () => { console.log(`Servidor ejecutándose en el puerto: ${this.port}`); });
     }
 }
