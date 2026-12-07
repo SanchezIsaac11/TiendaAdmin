@@ -1,3 +1,4 @@
+(() => {
 const USERS_API = `${API_URL}/users`;
 
 let allUsers = [];
@@ -326,3 +327,8 @@ async function initAccounts() {
   bindAccountEventListeners();
   await loadUsers();
 }
+
+window.initAccounts = initAccounts;
+window.handleCardClick = handleCardClick;
+window.handleQuickDelete = handleQuickDelete;
+})();

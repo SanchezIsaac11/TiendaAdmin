@@ -1,3 +1,4 @@
+(() => {
 const SALES_API = API_URL + '/sales';
 const USERS_API = API_URL + '/users';
 
@@ -136,3 +137,7 @@ async function initSales() {
 
   await loadSalesHistory();
 }
+
+window.initSales = initSales;
+window.deleteSale = deleteSale;
+})();

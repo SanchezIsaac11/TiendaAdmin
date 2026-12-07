@@ -1,3 +1,4 @@
+(() => {
 const API_BASE = `${API_URL}/products`;
 
 let editingProductId = null;
@@ -364,3 +365,8 @@ async function initInventory() {
   await loadCategories();
   await loadProducts();
 }
+
+window.initInventory = initInventory;
+window.editProduct = editProduct;
+window.deleteProduct = deleteProduct;
+})();
