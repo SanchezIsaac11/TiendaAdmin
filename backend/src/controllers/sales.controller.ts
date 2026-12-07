@@ -1,5 +1,10 @@
 import type { Request, Response } from "express";
-import supabase from "../../config/supabase.connection.ts";
+import supabase from "../config/supabase.connection.ts";
+import type {
+    CreateSaleDto,
+    SaleDto,
+    UpdateSaleDto,
+} from "../dtos/index.ts";
 
 export class SaleController {
     public async getSales(_req: Request, res: Response) {
@@ -8,10 +13,10 @@ export class SaleController {
 
             if (error) throw error;
 
-            return res.status(200).json(sales);
+            return res.status(200).json(sales as SaleDto[]);
         } catch (error) {
-            console.error("Error getting sales:", error);
-            return res.status(500).json({ message: "Internal server error" });
+            console.error("Error al obtener ventas:", error);
+            return res.status(500).json({ message: "Error interno del servidor" });
         }
     }
 
@@ -22,22 +27,23 @@ export class SaleController {
 
             if (error) throw error;
 
-            if (!sale) return res.status(404).json({ message: "Sale not found" });
+            if (!sale) return res.status(404).json({ message: "Venta no encontrada" });
 
-            return res.status(200).json(sale);
+            return res.status(200).json(sale as SaleDto);
         } catch (error) {
-            console.error("Error getting sale:", error);
-            return res.status(500).json({ message: "Internal server error" });
+            console.error("Error al obtener venta:", error);
+            return res.status(500).json({ message: "Error interno del servidor" });
         }
     }
 
     public async createSale(req: Request, res: Response) {
         try {
-            const { data: sale, error } = await supabase.from("sale").insert(req.body).select().single();
+            const saleDto: CreateSaleDto = req.body;
+            const { data: sale, error } = await supabase.from("sale").insert(saleDto).select().single();
 
             if (error) throw error;
 
-            return res.status(201).json({ message: "Sale created", sale });
+            return res.status(201).json({ message: "Venta registrada correctamente", sale: sale as SaleDto, });
         } catch (error) {
             const pgError = error as { code?: string };
 
@@ -49,21 +55,22 @@ export class SaleController {
                 return res.status(400).json({ message: "El cajero especificado no existe" });
             }
 
-            console.error("Error creating sale:", error);
-            return res.status(500).json({ message: "Internal server error" });
+            console.error("Error al registrar venta:", error);
+            return res.status(500).json({ message: "Error interno del servidor" });
         }
     }
 
     public async updateSaleById(req: Request, res: Response) {
         try {
             const { id } = req.params;
-            const { data: sale, error } = await supabase.from("sale").update(req.body).eq("id", id).select().maybeSingle();
+            const saleDto: UpdateSaleDto = req.body;
+            const { data: sale, error } = await supabase.from("sale").update(saleDto).eq("id", id).select().maybeSingle();
 
             if (error) throw error;
 
-            if (!sale) return res.status(404).json({ message: "Sale not found" });
+            if (!sale) return res.status(404).json({ message: "Venta no encontrada" });
 
-            return res.status(200).json({ message: "Sale updated", sale });
+            return res.status(200).json({ message: "Venta actualizada correctamente", sale: sale as SaleDto, });
         } catch (error) {
             const pgError = error as { code?: string };
 
@@ -75,8 +82,8 @@ export class SaleController {
                 return res.status(400).json({ message: "El cajero especificado no existe" });
             }
 
-            console.error("Error updating sale:", error);
-            return res.status(500).json({ message: "Internal server error" });
+            console.error("Error al actualizar venta:", error);
+            return res.status(500).json({ message: "Error interno del servidor" });
         }
     }
 
@@ -87,13 +94,12 @@ export class SaleController {
 
             if (error) throw error;
 
-            if (!sale) return res.status(404).json({ message: "Sale not found" });
+            if (!sale) return res.status(404).json({ message: "Venta no encontrada" });
 
-            return res.status(200).json({ message: "Sale deleted" });
+            return res.status(200).json({ message: "Venta eliminada correctamente" });
         } catch (error) {
-            console.error("Error deleting sale:", error);
-            return res.status(500).json({ message: "Internal server error" });
+            console.error("Error al eliminar venta:", error);
+            return res.status(500).json({ message: "Error interno del servidor" });
         }
     }
 }
-

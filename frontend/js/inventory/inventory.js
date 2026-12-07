@@ -165,6 +165,7 @@ async function saveProduct(event) {
     } else {
       res = await fetch(API_BASE, {
         method: 'POST',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(productData)
       });
