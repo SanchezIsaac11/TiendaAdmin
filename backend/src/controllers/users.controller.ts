@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import supabase from "../config/supabase.connection.ts";
 import type { CreateUserDto, UpdateUserDto, UserDto } from "../dtos/index.ts";
+import { hashPassword } from "../utils/password.util.ts";
 
 export class UserController {
     public async getUsers(_req: Request, res: Response) {
@@ -35,7 +36,12 @@ export class UserController {
     public async createUser(req: Request, res: Response) {
         try {
             const userDto: CreateUserDto = req.body;
-            const { data: user, error } = await supabase.from("user").insert(userDto).select("id, name, role").single();
+            const hashedPassword = await hashPassword(userDto.password);
+            const { data: user, error } = await supabase
+                .from("user")
+                .insert({ ...userDto, password: hashedPassword })
+                .select("id, name, role")
+                .single();
 
             if (error) throw error;
 
@@ -55,7 +61,10 @@ export class UserController {
     public async updateUserById(req: Request, res: Response) {
         try {
             const { id } = req.params;
-            const userDto: UpdateUserDto = req.body;
+            const userDto: UpdateUserDto = { ...req.body };
+            if (userDto.password) {
+                userDto.password = await hashPassword(userDto.password);
+            }
             const { data: user, error } = await supabase.from("user").update(userDto).eq("id", id).select("id, name, role").maybeSingle();
 
             if (error) throw error;

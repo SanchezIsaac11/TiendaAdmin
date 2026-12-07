@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import supabase from "../config/supabase.connection.ts";
 import type { AuthUserDto } from "../dtos/index.ts";
+import { comparePassword } from "../utils/password.util.ts";
 
 export class AuthController {
     public async login(req: Request, res: Response) {
@@ -14,7 +15,13 @@ export class AuthController {
 
             if (error) throw error;
 
-            if (!user || user.password !== password) {
+            if (!user) {
+                return res.status(401).json({ message: "Nombre de usuario o contraseña inválidos" });
+            }
+
+            const match = await comparePassword(password, user.password);
+
+            if (!match) {
                 return res.status(401).json({ message: "Nombre de usuario o contraseña inválidos" });
             }
 
