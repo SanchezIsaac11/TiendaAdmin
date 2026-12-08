@@ -1,0 +1,46 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: backend/package-lock.json
+
+      - run: npm ci
+      - run: npx tsc -p tsconfig.json --noEmit && npx tsc -p tests/tsconfig.json --noEmit
+
+      - name: Run integration tests
+        if: ${{ secrets.TEST_SUPABASE_URL != '' }}
+        env:
+          SUPABASE_URL: ${{ secrets.TEST_SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.TEST_SUPABASE_PUBLISHABLE_KEY }}
+          SESSION_SECRET: ${{ secrets.TEST_SESSION_SECRET || 'ci-test-session-secret' }}
+          ALLOWED_ORIGINS: http://localhost:5500
+          TEST_USER_NAME: ${{ secrets.TEST_USER_NAME }}
+          TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+        run: |
+          cat <<EOF > .env.test
+          SUPABASE_URL=$SUPABASE_URL
+          SUPABASE_PUBLISHABLE_KEY=$SUPABASE_PUBLISHABLE_KEY
+          SESSION_SECRET=$SESSION_SECRET
+          ALLOWED_ORIGINS=$ALLOWED_ORIGINS
+          TEST_USER_NAME=$TEST_USER_NAME
+          TEST_USER_PASSWORD=$TEST_USER_PASSWORD
+          EOF
+          npm test -- --run
