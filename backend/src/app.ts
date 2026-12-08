@@ -3,7 +3,7 @@ import { AppRoutes } from "./routes/index.ts";
 import dotenv from "dotenv";
 dotenv.config();
 
-const port = Number(process.env.PORT);
+const port = Number(process.env.PORT) || 3000;
 const origin: string[] = process.env.ALLOWED_ORIGINS?.split(",").map(origin => origin.trim()).filter(Boolean) ?? [];
 
 function main() {
