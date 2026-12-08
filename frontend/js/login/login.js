@@ -70,7 +70,7 @@ function bindLoginForm() {
 
             hideLogin();
             onUserLoggedIn(data.user);
-            loadSection('inventory');
+            loadSection('pos');
 
         } catch (error) {
             console.error('Error al iniciar sesión:', error);
