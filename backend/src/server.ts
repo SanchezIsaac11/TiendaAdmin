@@ -22,6 +22,7 @@ export class Server {
             credentials: true
         }));
 
+        this.server.set("trust proxy", 1);
         this.server.use(express.json());
         this.server.use(sessionConfig);
         this.server.use('/api', options.routes);
