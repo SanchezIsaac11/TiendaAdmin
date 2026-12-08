@@ -88,7 +88,7 @@ describe("Users API integration", () => {
     });
 
     it("covers GET :id, 403 cashier role, 404 and 400 cases", async () => {
-        const u1 = await createUserRecord(buildUser());
+        const u1 = (await agent.post("/api/users").send(buildUser())).body.user as UserDto;
         const cashier = await createAuthenticatedAgent(app, { name: u1.name, password: "Password123!" });
 
         expect((await cashier.get("/api/users")).status).toBe(403);
