@@ -1,0 +1,161 @@
+/* POS */
+.pos-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .pos-layout { grid-template-columns: 1fr; }
+}
+
+.pos-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: 60vh;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.pos-search-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.pos-search-result-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.pos-search-result-name {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-heading);
+  overflow-wrap: anywhere;
+}
+
+.pos-search-result-details {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.pos-search-add {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  border: 1px solid var(--color-btn-secondary-border);
+  border-radius: 6px;
+  background: var(--color-btn-secondary-bg);
+  color: var(--color-btn-secondary-text);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.pos-search-add:hover:not(:disabled) {
+  background: var(--color-btn-secondary-hover-bg);
+}
+
+.pos-search-add:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pos-empty { color: var(--color-text-muted); font-size: var(--font-size-sm); margin: 8px 0; }
+
+.pos-cart-items { max-height: 40vh; overflow-y: auto; margin-bottom: 12px; }
+
+.pos-cart-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.pos-cart-info { display: flex; flex-direction: column; min-width: 0; }
+.pos-cart-name { font-weight: var(--font-weight-medium); overflow: hidden; text-overflow: ellipsis; }
+.pos-cart-unit { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.pos-cart-subtotal { font-weight: var(--font-weight-semibold); min-width: 70px; text-align: right; }
+
+.pos-qty { display: flex; align-items: center; gap: 8px; }
+
+.pos-qty-btn, .pos-remove-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-btn-secondary-border);
+  background: var(--color-btn-secondary-bg);
+  color: var(--color-btn-secondary-text);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.pos-qty-btn:hover { background: var(--color-btn-secondary-hover-bg); }
+.pos-remove-btn { color: var(--color-danger); }
+
+.pos-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--font-size-2xl);
+  margin: 12px 0;
+}
+
+.pos-change-row { margin-top: 6px; font-size: var(--font-size-sm); color: var(--color-text-label); }
+
+.pos-actions { display: flex; gap: 10px; margin-top: 12px; }
+
+.pos-btn {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.pos-btn-primary { background: var(--color-primary); color: var(--color-text-white); }
+.pos-btn-primary:hover:not(:disabled) { background: var(--color-primary-hover); }
+.pos-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.pos-btn-secondary {
+  background: var(--color-btn-secondary-bg);
+  color: var(--color-btn-secondary-text);
+  border-color: var(--color-btn-secondary-border);
+}
+.pos-btn-secondary:hover { background: var(--color-btn-secondary-hover-bg); }
+
+.pos-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.pos-modal-card {
+  background: var(--color-bg-card);
+  border-radius: 12px;
+  padding: 24px;
+  width: min(360px, 90vw);
+}
+
+.pos-ticket { margin: 16px 0; }
+
+.pos-ticket-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--color-border);
+  font-family: var(--font-family-mono);
+}

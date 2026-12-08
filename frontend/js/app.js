@@ -1,4 +1,10 @@
 const sections = {
+  pos: {
+    title: 'Punto de Venta',
+    html: 'html/pos.html',
+    js: 'js/pos/pos.js',
+    init: 'initPos'
+  },
   inventory: {
     title: 'Inventario',
     html: 'html/inventory.html',
@@ -161,7 +167,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     onUserLoggedIn(window.appState.user);
     const appLayout = document.getElementById('appLayout');
     if (appLayout) appLayout.style.display = 'flex';
-    loadSection('inventory');
+    loadSection('pos');
   } else {
     showLogin();
   }

@@ -295,7 +295,6 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
-
 function validatePriceCost() {
   const price = parseFloat(priceInput.value);
   const cost = parseFloat(costInput.value);

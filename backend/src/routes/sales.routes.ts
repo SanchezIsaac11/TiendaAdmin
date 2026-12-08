@@ -11,7 +11,7 @@ export class SaleRoutes {
 
         router.get("/", isAuthMiddleware, isAdmin, saleController.getSales);
         router.get("/:id", isAuthMiddleware, isAdmin, SaleValidator.validateSaleId, saleController.getSaleById);
-        router.post("/", isAuthMiddleware, isAdmin, SaleValidator.validateCreateSale, saleController.createSale);
+        router.post("/", isAuthMiddleware, SaleValidator.validateCreateSale, saleController.createSale);
         router.put("/:id", isAuthMiddleware, isAdmin, SaleValidator.validateSaleId, SaleValidator.validateUpdateSale, saleController.updateSaleById);
         router.delete("/:id", isAuthMiddleware, isAdmin, SaleValidator.validateSaleId, saleController.deleteSaleById);
 
