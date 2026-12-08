@@ -15,6 +15,15 @@ describe("Auth API integration", () => {
         agent = request.agent(app);
     });
 
+    it("POST /api/auth/login rejects invalid credentials", async () => {
+        const res = await agent.post("/api/auth/login").send({
+            name: testEnv.testUserName,
+            password: "wrong_password",
+        });
+
+        expect(res.status).toBe(401);
+    });
+
     it("POST /api/auth/login authenticates user and sets session", async () => {
         const res = await agent.post("/api/auth/login").send({
             name: testEnv.testUserName,

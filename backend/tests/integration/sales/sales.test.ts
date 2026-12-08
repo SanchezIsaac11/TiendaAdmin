@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Express } from "express";
-import type { Agent } from "supertest";
+import request, { type Agent } from "supertest";
 import type { CreateSaleDto, SaleDto } from "../../../src/dtos/index.ts";
 import { createAuthenticatedAgent } from "../../helpers/authSession.ts";
 import { createTestApp } from "../../helpers/testApp.ts";
@@ -89,5 +89,19 @@ describe("Sales API integration", () => {
         const { data, error } = await getTestDb().from("sale").select("*").eq("id", sale.id).maybeSingle();
         expect(error).toBeNull();
         expect(data).toBeNull();
+    });
+
+    it("covers GET :id, 401/403 auth, 404, 400 cases", async () => {
+        const s1 = await createSaleRecord(buildSale());
+
+        expect((await request(app).get("/api/sales")).status).toBe(401);
+        expect((await agent.get(`/api/sales/${s1.id}`)).status).toBe(200);
+        expect((await agent.get("/api/sales/99999999")).status).toBe(404);
+        expect((await agent.put("/api/sales/99999999").send({ total: 10 })).status).toBe(404);
+        expect((await agent.delete("/api/sales/99999999")).status).toBe(404);
+        expect((await agent.post("/api/sales").send({ ...buildSale(), cashier_id: 99999999 })).status).toBe(400);
+        expect((await agent.put(`/api/sales/${s1.id}`).send({ cashier_id: 99999999 })).status).toBe(400);
+        expect((await agent.put(`/api/sales/${s1.id}`).send({})).status).toBe(400);
+        expect((await agent.post("/api/sales").send([])).status).toBe(400);
     });
 });

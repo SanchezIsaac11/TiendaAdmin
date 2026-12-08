@@ -97,4 +97,17 @@ describe("Products API integration", () => {
         expect(error).toBeNull();
         expect(data).toBeNull();
     });
+
+    it("covers GET :id, categories, category/:categoryId, 400 and 404 cases", async () => {
+        const product = await createProductRecord(buildProduct());
+
+        expect((await agent.get(`/api/products/${product.id}`)).status).toBe(200);
+        expect((await agent.get("/api/products/99999999")).status).toBe(404);
+        expect((await agent.get("/api/products/categories")).status).toBe(200);
+        expect((await agent.get(`/api/products/category/${categoryId}`)).status).toBe(200);
+        expect((await agent.put("/api/products/99999999").send({ name: "X" })).status).toBe(404);
+        expect((await agent.delete("/api/products/99999999")).status).toBe(404);
+        expect((await agent.post("/api/products").send({ invalid: true })).status).toBe(400);
+        expect((await agent.get("/api/products/abc")).status).toBe(400);
+    });
 });

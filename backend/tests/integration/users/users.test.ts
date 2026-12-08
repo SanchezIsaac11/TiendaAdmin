@@ -86,4 +86,16 @@ describe("Users API integration", () => {
         expect(error).toBeNull();
         expect(data).toBeNull();
     });
+
+    it("covers GET :id, 403 cashier role, 404 and 400 cases", async () => {
+        const u1 = await createUserRecord(buildUser());
+        const cashier = await createAuthenticatedAgent(app, { name: u1.name, password: "Password123!" });
+
+        expect((await cashier.get("/api/users")).status).toBe(403);
+        expect((await agent.get(`/api/users/${u1.id}`)).status).toBe(200);
+        expect((await agent.get("/api/users/99999999")).status).toBe(404);
+        expect((await agent.put("/api/users/99999999").send({ role: "admin" })).status).toBe(404);
+        expect((await agent.delete("/api/users/99999999")).status).toBe(404);
+        expect((await agent.put(`/api/users/${u1.id}`).send({})).status).toBe(400);
+    });
 });
