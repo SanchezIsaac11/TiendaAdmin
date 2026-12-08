@@ -54,3 +54,27 @@ Integration tests use **Vitest** and **Supertest** against an isolated test data
      ```
      npx vitest run --coverage
      ```
+
+### 6. End-to-End (E2E) Testing
+E2E tests use **Playwright** (Chromium) from the `frontend` folder against the running frontend, backend, and test database.
+
+1. Make sure the backend (`npm run dev` in `backend/`, pointing to your test database with `ALLOWED_ORIGINS=http://localhost:5500`) and the frontend (`http://localhost:5500`, e.g., VS Code **Go Live**) are running.
+2. Navigate to the `frontend` folder and install dependencies + Chromium:
+   ```
+   npm install
+   npx playwright install chromium
+   ```
+3. Copy `.env.e2e.example` to `.env.e2e` and fill in your test user credentials:
+   ```
+   E2E_BASE_URL=http://localhost:5500
+   E2E_USER_NAME=
+   E2E_USER_PASSWORD=
+   ```
+4. Run the E2E test:
+   ```
+   npx playwright test
+   ```
+   Or view the HTML report:
+   ```
+   npx playwright show-report
+   ```
